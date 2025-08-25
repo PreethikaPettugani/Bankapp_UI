@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Deposit - FinBank</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    function logout() {
+      localStorage.removeItem('user');
+      alert('Logged out successfully!');
+      window.location.href = 'index.html';
+    }
+
+    function confirmDeposit() {
+      const user = localStorage.getItem('user');
+      if (!user) {
+        alert('Please login first.');
+        window.location.href = 'login.html';
+        return;
+      }
+      const amount = parseFloat(document.getElementById('amount').value);
+      if (isNaN(amount) || amount <= 0) {
+        alert('Please enter a valid amount!');
+        return;
+      }
+      let balance = parseFloat(localStorage.getItem(user + '_balance')) || 0;
+      balance += amount;
+      localStorage.setItem(user + '_balance', balance);
+      alert('Deposit successful! New Balance: ₹' + balance);
+      window.location.href = 'transaction.html';
+    }
+  </script>
+</head>
+<body>
+  <div class="navbar">
+    <div><a href="index.html">FinBank</a></div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="container">
+      <h2>Deposit Page</h2>
+      <input type="number" id="amount" placeholder="Amount">
+      <button onclick="confirmDeposit()">Deposit</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 FinBank. All rights reserved.
+  </div>
+</body>
+</html>

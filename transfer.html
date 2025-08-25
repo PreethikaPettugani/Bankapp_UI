@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Transfer - FinBank</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    function logout() {
+      localStorage.removeItem('user');
+      alert('Logged out successfully!');
+      window.location.href = 'index.html';
+    }
+
+    function confirmTransfer() {
+      const user = localStorage.getItem('user');
+      if (!user) {
+        alert('Please login first.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const targetAccount = document.getElementById('targetAccount').value.trim();
+      const amount = parseFloat(document.getElementById('amount').value);
+
+      if (targetAccount === '') {
+        alert('Please enter a target account number!');
+        return;
+      }
+
+      if (isNaN(amount) || amount <= 0) {
+        alert('Please enter a valid amount!');
+        return;
+      }
+
+      let balance = parseFloat(localStorage.getItem(user + '_balance')) || 0;
+      if (amount > balance) {
+        alert('Insufficient balance!');
+        return;
+      }
+
+      // Deduct from sender
+      balance -= amount;
+      localStorage.setItem(user + '_balance', balance);
+
+      // (Optional) For demo, add to target's balance if exists
+      let targetBalance = parseFloat(localStorage.getItem(targetAccount + '_balance')) || 0;
+      targetBalance += amount;
+      localStorage.setItem(targetAccount + '_balance', targetBalance);
+
+      alert('Transfer successful to Account: ' + targetAccount + '. New Balance: ₹' + balance);
+      window.location.href = 'transaction.html';
+    }
+  </script>
+</head>
+<body>
+  <div class="navbar">
+    <div><a href="index.html">FinBank</a></div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+      <a href="index.html" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="container">
+      <h2>Transfer Page</h2>
+      <input type="text" id="targetAccount" placeholder="Recipient Account Number">
+      <input type="number" id="amount" placeholder="Amount">
+      <button onclick="confirmTransfer()">Transfer</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 FinBank. All rights reserved.
+  </div>
+</body>
+</html>
+
+

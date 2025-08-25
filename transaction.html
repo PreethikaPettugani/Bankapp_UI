@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bank Transactions - FinBank</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.onload = function() {
+      if (!localStorage.getItem('user')) {
+        alert('Please login first.');
+        window.location.href = 'login.html';
+      }
+    };
+    function logout() {
+      localStorage.removeItem('user');
+      alert('Logged out successfully!');
+      window.location.href = 'index.html';
+    }
+  </script>
+</head>
+<body>
+  <div class="navbar">
+    <div><a href="index.html">FinBank</a></div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="container">
+      <h2>Bank Transaction Page</h2>
+      <div class="transaction-links">
+        <a href="deposit.html" class="button deposit-btn">1. Deposit</a>
+        <a href="withdraw.html" class="button withdraw-btn">2. Withdraw</a>
+        <a href="transfer.html" class="button transfer-btn">3. Transfer</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 FinBank. All rights reserved.
+  </div>
+</body>
+</html>

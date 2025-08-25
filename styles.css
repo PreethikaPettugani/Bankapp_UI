@@ -1,0 +1,139 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: lavender;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar styles */
+.navbar {
+  background-color: navy;
+  color: white;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar a {
+  color: white;
+  margin: 0 1rem;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* Main content area */
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* Card style */
+.container {
+  max-width: 500px;
+  width: 100%;
+  background-color: white;
+  padding: 2rem;
+  box-shadow: 0 0 10px gray;
+  text-align: center;
+  border-radius: 1rem;
+}
+
+h1, h2 {
+  color: navy;
+  margin-bottom: 1.5rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.75rem;
+  margin: 0.5rem 0 1rem 0;
+  border: 1px solid gray;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+
+/* General button style */
+button, .button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+/* Specific operation buttons */
+.deposit-btn {
+  background-color: orange;
+}
+
+.deposit-btn:hover {
+  background-color: darkorange;
+}
+
+.withdraw-btn {
+  background-color: crimson;
+}
+
+.withdraw-btn:hover {
+  background-color: firebrick;
+}
+
+.transfer-btn {
+  background-color: royalblue;
+}
+
+.transfer-btn:hover {
+  background-color: mediumblue;
+}
+
+/* Regular form buttons */
+button {
+  background-color: green;
+}
+
+button:hover {
+  background-color: darkgreen;
+}
+
+/* Transaction links layout */
+.transaction-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Footer styles */
+.footer {
+  background-color: darkslategray;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: lightblue;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}

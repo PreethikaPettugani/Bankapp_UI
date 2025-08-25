@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Welcome - FinBank</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    function logout() {
+      localStorage.removeItem('user');
+      alert('Logged out successfully!');
+    }
+  </script>
+</head>
+<body>
+  <div class="navbar">
+    <div><a href="index.html">FinBank</a></div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+      <a href="index.html" onclick="logout()">Logout</a>
+    </div>
+  </div>
+   
+  <div class="main">
+  <div class="container">
+    <h1>Welcome to FinBank</h1><br> <br>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjcxqa-__HZE09I3HM10tTqDHo6xtDMYMJJw&s" style="max-width: 100%; height: auto;" alt="FinBank"><br><br><br>
+    <p>New User <a href="register.html"><button>Create Account</button></a></p>
+    <p>Registered User <a href="login.html"><button class="link-button">Sign In</button></a></p>
+  </div>
+</div>
+
+  <div class="footer">
+    &copy; 2025 FinBank. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Contact Us</a>
+  </div>
+</body>
+</html>
